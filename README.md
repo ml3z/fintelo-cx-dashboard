@@ -1,78 +1,231 @@
+# Fintelo CX Analytics Platform
 
-# Fintelo Dashboard — CX Analytics Portfolio Project
+> **Transforming Customer Experience Data into Strategic Decisions**
 
-A Power BI dashboard simulating customer experience (CX) operations analytics
-for **Fintelo**, a fictional payment service provider. Built to demonstrate
-end-to-end BI work: data modeling, DAX, and operational storytelling — the
-kind of analysis I've done professionally in BPO/CX analytics environments,
-applied here to a fintech-flavored, non-NDA dataset.
+Fintelo is an end-to-end Business Intelligence solution that demonstrates how modern analytics can support executive decision-making, operational excellence, and workforce planning within a Customer Experience (CX) environment.
 
-## Why this project exists
+Designed as a portfolio project, Fintelo combines semantic modelling, advanced DAX, interactive reporting, and scenario-based simulation into a single Power BI application.
 
-Real CX/BPO ticketing data is almost always covered by an NDA. This project
-recreates that same analytical environment — ticket volume, handle time,
-CSAT, escalation, workforce capacity — using a synthetic star-schema dataset
-built specifically to be shareable, so the modeling and analysis decisions
-can be shown openly.
+## 🔗 Live Interactive Dashboard
 
-## What's in the dashboard
-
-- **Executive Insight page** — KPI strip (volume, AHT, CSAT, escalation,
-  at-risk tickets, IQS), quality-pillar breakdown (internal quality score vs.
-  merchant-perceived CSAT), regional distribution, manager performance, and a
-  ticket-quality-vs-operational-load quadrant chart.
-- **Speed & Efficiency page** — Avg / Median / P90 breakdown for Queue Wait,
-  Handling, and Resolution time. The Avg/Median/P90 split is deliberate: a
-  single average hides the long tail — see screenshot below.
-- **Workforce capacity simulator** — a "what-if" tool: set shift hours,
-  shrinkage %, headcount, and expected volume, and it calculates utilization,
-  coverage %, FTE gap, and projected backlog. Built to answer "is this
-  staffing plan actually enough?" before it becomes a real problem.
-
-## A finding worth calling out
-
-On the Speed & Efficiency page, Median resolution time (36 min) and P90
-(68 min) are nearly 2x apart — meaning 1 in 10 tickets take roughly double
-the "typical" time. That's the kind of gap an average alone completely
-hides, and it's the reason this dashboard reports Median and P90 as
-first-class numbers, not an afterthought.
-
-
-
-On the capacity simulator, aggregate coverage can read as "healthy" (107%)
-while a 188-ticket backlog still shows up underneath — because volume
-swings day to day and an average hides that too. The takeaway: staff to
-your peak day, not your average day.
-
-
-
-## Data model
-
-Star schema, built in Power BI (Import mode):
-- `fact_tickets` — grain: one row per ticket
-- `dim_customers`, `dim_employees`, `dim_tickets`, `dim_date`
-- `dim_survey` — intentionally disconnected, drives a quality-pillar toggle
-- Field parameters for dynamic breakdown switching (ticket type, customer
-  segment) without duplicating visuals
-
-## Notable DAX / modeling techniques
-
-- Dynamic KPI dispatch measures (`SWITCH` on a field-parameter selection) so
-  one card visual can represent any of several metrics
-- Min-max normalized composite scoring (Performance Index) with configurable
-  weights across speed, productivity, backlog, CSAT, and quality
-- Grain-aware narrative measures using `ISINSCOPE()` — the same insight
-  measure automatically adapts its output whether it's viewed at Manager or
-  Agent grain
-- SVG-based sparkline measures generated directly in DAX
-- Percentile-based (P90) outlier-aware metrics alongside standard averages
-
-## Tech stack
-
-Power BI Desktop · DAX · Power Query · star-schema data modeling
+[View the Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZmVlYmZmYmItYjM4Yi00NDk2LWJmMWYtNmQ3NmFjMjQ0OTc1IiwidCI6IjQ3YjQxYzZiLTVlYWEtNDBkMS04NzFhLWRiYjE5ZTVkOWJiYSIsImMiOjl9&pageName=f934e91df035baa0b5f9)
 
 ---
 
-*This is a portfolio project built on synthetic data. "Fintelo" is a
-fictional company; any resemblance to real products or companies is
-coincidental.*
+# Project Overview
+
+Customer Experience teams generate vast amounts of operational data every day—from ticket handling and service quality to staffing utilisation and customer satisfaction. Turning this information into actionable insights requires more than visualisations; it requires a well-designed analytical model.
+
+Fintelo demonstrates the complete analytics lifecycle by combining:
+
+- Synthetic data generation
+- Semantic data modelling
+- Advanced DAX calculations
+- Executive reporting
+- Operational analytics
+- Capacity simulation
+- Interactive storytelling
+
+Rather than serving as a collection of reports, the project was designed as an analytics application that supports both strategic and operational decision-making.
+
+---
+
+# Dashboard Modules
+
+## Executive Insights
+
+Provides a strategic overview of customer support performance through executive KPIs and business health indicators.
+
+### Highlights
+
+- Executive KPI scorecards
+- Ticket volume monitoring
+- Customer Satisfaction (CSAT)
+- Internal Quality Score (IQS)
+- Average Handle Time (AHT)
+- Escalation Rate
+- Operational workload analysis
+- Customer segmentation
+- Geographic operations overview
+- Strategic quality pillar comparison
+
+---
+
+## Speed & Efficiency
+
+Focuses on operational performance, service efficiency, and process optimisation.
+
+### Highlights
+
+- Resolution time distribution
+- Queue vs Handling Time analysis
+- Monthly operational trends
+- Manager performance benchmarking
+- Hourly workload distribution
+- Lifecycle activity heatmaps
+- Ticket complexity analysis
+- Resolution performance monitoring
+
+---
+
+## Operational Capacity
+
+A scenario-planning engine that allows operational assumptions to be adjusted dynamically.
+
+Simulation parameters include:
+
+- Ticket Volume
+- Staffing (FTE)
+- Shift Duration
+- Shrinkage
+
+The model recalculates:
+
+- Daily Capacity
+- Expected Backlog
+- Capacity Utilisation
+- Staffing Requirements
+- Operational Feasibility
+
+This enables forward-looking operational planning instead of historical reporting alone.
+
+---
+
+# Synthetic Dataset
+
+Customer Experience analytics often involves confidential operational information protected by Non-Disclosure Agreements (NDAs).
+
+To ensure the project can be shared publicly, the entire dataset was generated synthetically using **Python**.
+
+The generated data was designed to emulate realistic Customer Experience operations while containing **no real customer information, no production data, and no personally identifiable information (PII).**
+
+The objective was not to reproduce any specific organisation but to create a realistic environment for demonstrating Business Intelligence techniques and analytics engineering practices.
+
+---
+
+# Technical Highlights
+
+## Data Modelling
+
+- Star Schema architecture
+- Fact and Dimension modelling
+- Semantic model design
+- Relationship optimisation
+- Disconnected parameter tables
+- Bridge tables
+- Dynamic field parameters
+
+---
+
+## Analytics Engineering
+
+- Advanced DAX
+- Context-aware calculations
+- Time intelligence
+- Dynamic KPIs
+- Scenario simulation
+- Measure branching
+- Rolling calculations
+- Dynamic formatting
+- Reusable calculation patterns
+
+---
+
+## User Experience
+
+- Executive-first dashboard design
+- Multi-page analytical workflow
+- Interactive navigation
+- Context-aware filtering
+- Drill-down analysis
+- Dynamic slicers
+- Consistent visual storytelling
+
+---
+
+# Technology Stack
+
+| Technology | Purpose |
+| ---------- | ------- |
+| Power BI | Business Intelligence & Visual Analytics |
+| DAX | Business Logic & Analytical Calculations |
+| Power Query | Data Transformation |
+| Python | Synthetic Data Generation |
+| SQL | Data Preparation |
+| Azure Maps | Geographic Visualisation |
+
+---
+
+# Data Architecture
+
+The solution follows a dimensional modelling approach centred around a ticket fact table supported by reusable dimensions and analytical parameter tables.
+
+Core components include:
+
+- Ticket Fact Table
+- Date Dimension
+- Customer Dimension
+- Employee Dimension
+- Ticket Dimension
+- Survey Dimension
+- Dynamic Parameter Tables
+- KPI Framework
+- Capacity Simulation Tables
+- Bridge Tables
+
+Business logic is intentionally separated from the presentation layer, enabling reusable measures, improved maintainability, and scalable report development.
+
+---
+
+# Skills Demonstrated
+
+### Business Intelligence
+
+- Executive Reporting
+- Dashboard Design
+- KPI Framework Development
+- Operational Analytics
+- Data Storytelling
+
+### Data Modelling
+
+- Star Schema Design
+- Semantic Modelling
+- Relationship Management
+- Dimensional Modelling
+
+### DAX
+
+- Advanced Measures
+- Filter Context
+- Variables
+- Time Intelligence
+- Dynamic Calculations
+- Scenario Simulation
+
+### Analytics Engineering
+
+- Parameter-Driven Analytics
+- Capacity Planning
+- Performance Optimisation
+- Reusable Calculation Design
+
+---
+
+# Why Fintelo?
+
+Many portfolio dashboards focus on presenting charts.
+
+Fintelo was designed to demonstrate the engineering decisions behind an analytical solution—from data generation and semantic modelling through to advanced DAX, user experience, and operational simulation.
+
+The result is an analytics platform that illustrates how Business Intelligence can support both executive reporting and day-to-day operational decision-making.
+
+---
+
+# About the Author
+
+**Millat H.**
+
+**Analytics & Data Storytelling**
+
+*Turning Data into Decisions*
