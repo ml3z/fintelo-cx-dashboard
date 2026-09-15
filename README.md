@@ -8,7 +8,8 @@ Designed as a portfolio project, Fintelo combines semantic modelling, advanced D
 
 ## 🔗 Live Interactive Dashboard
 
-[View the Dashboard](https://app.powerbi.com/view?r=eyJrIjoiZmVlYmZmYmItYjM4Yi00NDk2LWJmMWYtNmQ3NmFjMjQ0OTc1IiwidCI6IjQ3YjQxYzZiLTVlYWEtNDBkMS04NzFhLWRiYjE5ZTVkOWJiYSIsImMiOjl9&pageName=f934e91df035baa0b5f9)
+[View the Dashboard](https://app.powerbi.com/view?r=eyJrIjoiNmFiYjliYjAtZTgzYy00ZjJkLWJhZmEtNjJiZDI4YzkyMTFkIiwidCI6IjQwZTY2ZjJlLTJlMjUtNGRkNi05MGM3LWI2MDQxNTMwZmM3MyIsImMiOjh9)
+
 
 ---
 
